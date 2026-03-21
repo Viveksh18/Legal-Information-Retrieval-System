@@ -14,3 +14,7 @@ build/
 # OS files
 .DS_Store
 Thumbs.db
+
+# vector DB / embeddings
+*.sqlite3
+rag_embeddings/
