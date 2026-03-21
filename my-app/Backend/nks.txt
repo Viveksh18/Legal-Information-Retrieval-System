@@ -1,0 +1,27 @@
+localhost:5000/api/auth/createuser
+{
+	"authToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjliM2IwNjcyNWIyMzY4Y2RjNTM3MGY0In0sImlhdCI6MTc3MzM4Mzc4M30.ViuiExkYq8bS3kWikkeoyHTcCQSf55SyenQFwfP7QOA"
+}
+
+
+
+localhost:5000/api/auth/login
+{
+    "email": "anshikasharma0503@gmail.com",
+    "password": "anshikasharma0503"
+}
+{
+	"success": true,
+	"authToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjliM2IwNjcyNWIyMzY4Y2RjNTM3MGY0In0sImlhdCI6MTc3MzM4MzgxNH0.g0iM4x2Kyvjv9lONV-dyrhUQrnfDqB8X9efXy8urgbk"
+}
+
+
+
+const response = await(url, {
+	method: 'POST',
+	header: {
+		'Content-Type': 'application/json'
+	},
+	body: JSON.stringify(data)
+});
+ return response.json();
