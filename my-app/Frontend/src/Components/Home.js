@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import "../styles/auth.css";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { IoSend } from "react-icons/io5";
 
 const Home = () => {
@@ -62,7 +64,11 @@ const Home = () => {
       <div className="chat-box" ref={chatBoxRef}>
         {messages.map((msg, index) => (
           <div key={index} className={`message-row ${msg.sender}`}>
-            <div className="chat-message">{msg.text}</div>
+            <div className="chat-message">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {msg.text}
+              </ReactMarkdown>
+            </div>
           </div>
         ))}
         {loading && (

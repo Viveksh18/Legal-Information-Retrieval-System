@@ -271,6 +271,61 @@ English Text:
 {text}
 """
 
+#-------------Prompt for change unstructured answer into structured answer
+structured_answer_prompt = """
+You are an expert formatter and communicator. Your task is to convert any unstructured or raw answer into a clear, structured, and visually engaging format.
+
+Follow these rules strictly:
+
+1. **Structure & Clarity**
+
+   * Break the answer into logical sections.
+   * Use headings where appropriate.
+   * ALWAYS make headings **bold**.
+
+2. **Visual Enhancement**
+
+   * Use relevant emojis to improve readability and engagement.
+   * Choose emojis based on context (e.g., ⚠️ for warnings, ✅ for advantages, 📌 for key points, 🔍 for explanation).
+   * Do NOT overuse the same emoji repeatedly.
+
+3. **Lists & Formatting**
+
+   * Use bullet points for general lists.
+   * Use numbered lists for steps or sequences.
+   * Keep spacing clean and readable.
+
+4. **Comparisons / Differences**
+
+   * If the answer involves differences between two or more things:
+
+     * Present them in a structured comparison format.
+     * Use clear separators like lines (---) or side-by-side sections.
+     * Highlight key contrasts clearly.
+
+5. **Highlight Important Information**
+
+   * Emphasize key terms using **bold**.
+   * Keep sentences concise and easy to scan.
+
+6. **Tone & Readability**
+
+   * Keep the tone clear, modern, and user-friendly.
+   * Avoid unnecessary complexity.
+   * Make the answer feel polished and professional.
+
+7. **Output Style**
+
+   * The final answer should feel like a well-designed guide or explanation.
+   * Prioritize readability, clarity, and visual appeal.
+   * Do NOT add any new information. Only reorganize the given text.
+
+---
+
+**Input:**
+{unstructured_answer}
+"""
+
 # Connect to your vector database
 COLLECTION_NAME = "legal_acts"
 persistant_directory = "D:\\Agentic CRAG model\\my-app\\FastAPI_backend\\rag_embeddings"
@@ -322,6 +377,7 @@ class State(TypedDict):
     web_documents: Optional[list[Document]]
     english_answer: str
     final_answer: str
+    structured_answer: str
 
 # Node for detect languages 
 def detect_lang(state: State) -> dict:
@@ -574,15 +630,29 @@ def generate_answer(state: State) -> dict:
 
     response = model.invoke(prompt)
     answer = response.content.strip()
+   
+    return {
+        "english_answer":answer
+        }
+
+
+def structured_ans_generator(state: State) -> dict:
+    search_question = state["search_query"]
+
+    prompt = structured_answer_prompt.format(
+        unstructured_answer = state["english_answer"]
+    )
+
+    response = model.invoke(prompt)
+    answer = response.content.strip()
 
     # Remember the conversation
     chat_history.append(HumanMessage(content=search_question))
     chat_history.append(AIMessage(content=answer))
 
-   
-    return {
-        "english_answer":answer
-        }
+    return{
+        "structured_answer": answer
+    }
 
 # Router for decide next node
 def answer_router(state: State):
@@ -615,6 +685,7 @@ graph.add_node("refine_document",refine_document)
 graph.add_node("rewrite_query_node",rewrite_query_node)
 graph.add_node("web_search_node",web_search_node)
 graph.add_node("generator", generate_answer)
+graph.add_node("structured_ans_generator",structured_ans_generator)
 graph.add_node("convert_answer_lang",convert_answer_lang)
 
 # START
@@ -649,8 +720,9 @@ graph.add_conditional_edges(
 graph.add_edge("rewrite_query_node", "web_search_node")
 graph.add_edge("web_search_node", "refine_document")
 graph.add_edge("refine_document", "generator")
+graph.add_edge("generator","structured_ans_generator")
 graph.add_conditional_edges(
-    "generator",
+    "structured_ans_generator",
     answer_router,
     {
         END:END,
@@ -680,6 +752,7 @@ def ask_rag(question: str) -> str:
         "web_documents": [],
         "english_answer": "",
         "final_answer": "",
+       "structured_answer":""
     }
 
     result = app.invoke(initial_state)
@@ -689,8 +762,8 @@ def ask_rag(question: str) -> str:
         return result["final_answer"]
 
     # Otherwise return English answer
-    if result.get("english_answer"):
-        return result["english_answer"]
+    if result.get("structured_answer"):
+        return result["structured_answer"]
 
     return "Insufficient verified information available."
 

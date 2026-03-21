@@ -1,21 +1,22 @@
-const { type } = require('@testing-library/user-event/dist/type');
+// const { type } = require('@testing-library/user-event/dist/type');
+
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
 
 const UserSchema = new Schema({
     name:{
         type: String,
-        require: true
+        required: true
     },
     email:{
         type: String,
-        require: true,
+        required: true,
         unique: true
     },
     password:{
         type: String,
-        require: true
+        required: true
     }
 });
 
-module.exports = mongoose.model('user',UserSchema);
+module.exports = mongoose.model('user', UserSchema);
