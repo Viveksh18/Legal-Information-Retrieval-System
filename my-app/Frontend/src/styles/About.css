@@ -1,0 +1,228 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+.about-container {
+  min-height: 100vh;
+  background: url("../assets/background2.png") no-repeat center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 70px;
+  padding-bottom: 105px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  height: 100vh;
+}
+
+.about-card {
+    /* background: rgba(255, 255, 255, 0.88); */
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 950px;
+    width: 100%;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    margin: 20px 25px; 
+    overflow-y: auto;
+}
+
+.about-title {
+    font-size: 34px;
+    padding-top: 10px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #222;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.about-text {
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.7;
+}
+
+.about-text strong {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    color: #222;
+}
+
+.about-text svg {
+    color: #2c3e50;
+    font-size: 18px;
+}
+
+.about-list {
+    padding-left: 20px;
+}
+
+.about-list li {
+    margin-bottom: 8px;
+}
+
+.about-footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Animations */
+.fade-section {
+    opacity: 1;
+    transform: translateY(40px);
+    transition: all 0.7s ease;
+}
+
+.fade-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-section:not(.show) {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.95);
+}
+
+.fade-section.show .about-text,
+.fade-section.show li {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Feature Box */
+.feature-box {
+    background: #fff;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.feature-box:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Flow Diagram */
+.flow-premium {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.flow-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffffff, #f1f5ff);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    font-size: 22px;
+    transition: all 0.3s ease;
+}
+
+.flow-node span {
+    margin-top: 6px;
+    font-size: 12px;
+    text-align: center;
+    color: #333;
+}
+
+.flow-node:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.flow-node.success {
+    background: linear-gradient(135deg, #d4f8e8, #a0eacb);
+}
+
+.flow-line {
+    width: 50px;
+    height: 4px;
+    background: linear-gradient(90deg, #6a8cff, #a0b8ff);
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.flow-line::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    animation: flowMove 1.5s infinite linear;
+}
+
+@keyframes flowMove {
+    from {
+        left: -50%;
+    }
+
+    to {
+        left: 120%;
+    }
+}
+
+@media (max-width: 768px) {
+    .flow-premium {
+        flex-direction: column;
+    }
+
+    .flow-line {
+        width: 4px;
+        height: 40px;
+    }
+}
+
+.about-btn {
+  width: fit-content;
+  padding: 10px 30px;
+  margin: 30px auto 10px auto;  
+  display: block;               
+  border: none;
+  border-radius: 10px;
+  background: rgb(235, 65, 35);
+  color: #fffdfe;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.about-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}

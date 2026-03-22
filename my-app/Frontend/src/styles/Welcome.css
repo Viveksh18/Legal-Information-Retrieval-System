@@ -1,0 +1,88 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+/* ===== Reset ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== Background ===== */
+.auth-bg {
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("../assets/background2.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ===== Glass Card ===== */
+.glass-card0 {
+    width: 400px;
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    background: rgba(250, 249, 248, 0.993);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    color: rgb(5, 1, 1);
+    text-align: center;
+}
+
+/* ===== Text ===== */
+.heading {
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.subtext {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* ===== Features ===== */
+.features {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.feature {
+    text-align: center;
+    font-size: 18px;
+}
+
+.icon {
+    font-size: 24px;
+    margin-bottom: 5px;
+    color: #ffd700;
+}
+
+/* ===== Button ===== */
+.welcome-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: rgb(245, 222, 16);
+    color: #040105;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.welcome-btn:hover { opacity: 0.9; }
+
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+    .glass-card0 { width: 90%; max-width: 400px; }
+    .auth-bg { background-position: top; }
+    .features { flex-direction: column; gap: 15px; align-items: center; }
+}
