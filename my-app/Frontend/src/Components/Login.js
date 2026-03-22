@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaLock, FaEnvelope } from "react-icons/fa";
-import "../styles/auth.css";
+import "../styles/Login.css";
 
 const Login = (props) => {
   const navigate = useNavigate();
@@ -26,6 +26,17 @@ const Login = (props) => {
 
     if (json.success) {
       localStorage.setItem("token", json.authToken);
+      const userRes = await fetch("http://localhost:5000/api/auth/getuser",{
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "auth-token": json.authToken,
+        },
+      });
+      const userData = await userRes.json();
+
+      localStorage.setItem("username", userData.name);
+      localStorage.setItem("email", credential.email);
       navigate("/welcome");
       props.showAlert("Logged in Successfully", "success");
     } else {
@@ -84,7 +95,7 @@ const Login = (props) => {
         </div>
 
         {/* Button */}
-        <button type="submit" className="primary-btn">
+        <button type="submit" className="login-btn">
           Login
         </button>
 

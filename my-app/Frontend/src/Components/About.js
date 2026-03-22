@@ -1,34 +1,40 @@
-import React, { useEffect, useRef } from "react";
-import "../styles/auth.css";
-import { FaBalanceScale, FaBrain, FaSearch, FaShieldAlt } from "react-icons/fa";
+import React, { useEffect, useRef, useState } from "react";
+import "../styles/About.css";
+import { useNavigate } from "react-router-dom";
+import { FaBalanceScale, FaBrain, FaSearch, FaShieldAlt, FaBackward } from "react-icons/fa";
 
 const About = () => {
   const sectionsRef = useRef([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle("show", entry.isIntersecting);
-      });
-    },
-    { threshold: 0.1 } 
-  );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("show", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.1 },
+    );
 
-  sectionsRef.current.forEach((el) => {
-    if (el) {
-      observer.observe(el);
-      el.classList.add("show"); 
-    }
-  });
+    sectionsRef.current.forEach((el) => {
+      if (el) {
+        observer.observe(el);
+        el.classList.add("show");
+      }
+    });
 
-  return () => observer.disconnect();
-}, []);
+    return () => observer.disconnect();
+  }, []);
 
   const addToRefs = (el) => {
     if (el && !sectionsRef.current.includes(el)) {
       sectionsRef.current.push(el);
     }
+  };
+
+  const handleLogin = () =>{
+    navigate("/home");
   };
 
   return (
@@ -141,6 +147,13 @@ const About = () => {
           </p>
         </section>
 
+        {/*button for back home page */}
+        <div style={{ textAlign: "center", marginTop: "30px" }}>
+          <button className="about-btn" style={{ width: "fit-content", padding: "10px 30px" }} onClick={handleLogin}>
+           <FaBackward/> Back to chat
+          </button>
+        </div>
+
         {/* Footer */}
         <footer className="about-footer">
           <p>© 2026 CRAG Legal Assistant</p>
@@ -148,7 +161,6 @@ const About = () => {
         </footer>
       </div>
     </div>
-    
   );
 };
 

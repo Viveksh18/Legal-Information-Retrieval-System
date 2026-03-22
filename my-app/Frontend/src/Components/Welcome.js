@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import "../styles/auth.css";
+import "../styles/Welcome.css";
 import { FaBalanceScale, FaGavel, FaBook } from "react-icons/fa";
 
 const Welcome = () =>{
@@ -33,7 +33,7 @@ const Welcome = () =>{
         </div>
 
         <button
-          className="start-btn"
+          className="welcome-btn"
           onClick={() => navigate("/home")}
         >
           Get Started

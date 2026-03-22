@@ -1,15 +1,19 @@
 import React, { useState, useRef, useEffect } from "react";
-import "../styles/auth.css";
+import "../styles/Home.css";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { IoSend } from "react-icons/io5";
+import Sidebar from "./Sidebar";
+import Navbar from "./Navbar";
 
 const Home = () => {
   const [messages, setMessages] = useState([]);
   const chatEndRef = useRef(null);
   const chatBoxRef = useRef(null);
+  const textareaRef = useRef(null);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   const handleInput = (e) => {
     const textarea = e.target;
@@ -37,6 +41,10 @@ const Home = () => {
     setInput("");
     setLoading(true);
 
+    if (textareaRef.current) {
+      textareaRef.current.style.height = "45px";
+    }
+
     try {
       const res = await fetch("http://127.0.0.1:8000/ask", {
         method: "POST",
@@ -60,6 +68,8 @@ const Home = () => {
 
   return (
     <div className="chat-container">
+      <Sidebar isOpen={isOpen} setIsOpen={setIsOpen} />
+      <Navbar isOpen={isOpen} />
       {/* Messages */}
       <div className="chat-box" ref={chatBoxRef}>
         {messages.map((msg, index) => (
@@ -73,7 +83,11 @@ const Home = () => {
         ))}
         {loading && (
           <div className="message-row bot">
-            <div className="chat-message">AI is typing...</div>
+            <div className="chat-message typing-bubble">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
           </div>
         )}
         <div ref={chatEndRef}></div>
@@ -83,6 +97,7 @@ const Home = () => {
       <div className="input-section">
         <div className="input-wrapper">
           <textarea
+            ref={textareaRef}
             value={input}
             placeholder="Ask something..."
             onChange={handleInput}

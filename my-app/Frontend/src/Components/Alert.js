@@ -1,4 +1,4 @@
-import React from "react";
+import "../styles/Alert.css";
 
 const Alert=(props) =>{
   return (

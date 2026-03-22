@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../styles/auth.css";
+import "../styles/Signup.css";
 import { FaUser, FaLock, FaEnvelope } from "react-icons/fa";
 
 const Signup = (props) => {
@@ -36,7 +36,9 @@ const Signup = (props) => {
     const json = await response.json();
 
     if (json.success) {
-      localStorage.setItem("token", json.authtoken);
+      localStorage.setItem("token", json.authToken);
+      localStorage.setItem("username", credential.name);
+      localStorage.setItem("email",credential.email)
       navigate("/welcome");
       props.showAlert("Account Created Successfully", "success");
     } else {
@@ -138,7 +140,7 @@ const Signup = (props) => {
         </div>
 
         {/* Button */}
-        <button type="submit" className="primary-btn">
+        <button type="submit" className="signup-btn">
           Create Account
         </button>
 
