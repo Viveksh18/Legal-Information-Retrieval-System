@@ -21,28 +21,42 @@ const Signup = (props) => {
       return;
     }
 
-    const response = await fetch("http://localhost:5000/api/auth/createuser", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name: credential.name,
-        email: credential.email,
-        password: credential.password,
-      }),
-    });
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/send-otp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: credential.name,
+          email: credential.email,
+          password: credential.password,
+          type: "signup",
+        }),
+      });
 
-    const json = await response.json();
+      const json = await response.json();
 
-    if (json.success) {
-      localStorage.setItem("token", json.authToken);
-      localStorage.setItem("username", credential.name);
-      localStorage.setItem("email",credential.email)
-      navigate("/welcome");
-      props.showAlert("Account Created Successfully", "success");
-    } else {
-      props.showAlert("User already exists or invalid data", "danger");
+      if (response.ok && json.success) {
+        localStorage.setItem("username", credential.name);
+        localStorage.setItem("email", credential.email);
+
+        navigate("/otpauthentication", {
+          state: {
+            email: credential.email,
+            type: "signup",
+            name: credential.name,
+            password: credential.password
+          },
+        });
+
+        props.showAlert("OTP sent to your email", "success");
+      } else {
+        props.showAlert(json.message || "Failed to send OTP", "danger");
+      }
+    } catch (error) {
+      console.error("Signup error:", error);
+      props.showAlert("Server error occurred", "danger");
     }
   };
 
@@ -58,7 +72,6 @@ const Signup = (props) => {
       <form className="glass-card1" onSubmit={handlesubmit}>
         <h2 className="title">Sign Up</h2>
 
-        {/* Row 1 */}
         <div className="input-row">
           <div className="input-field">
             <label>Full Name</label>
@@ -93,7 +106,6 @@ const Signup = (props) => {
           </div>
         </div>
 
-        {/* Row 2 */}
         <div className="input-row">
           <div className="input-field">
             <label>Password</label>
@@ -128,7 +140,6 @@ const Signup = (props) => {
           </div>
         </div>
 
-        {/* Terms */}
         <div className="terms">
           <label>
             <input type="checkbox" required />
@@ -139,12 +150,10 @@ const Signup = (props) => {
           </label>
         </div>
 
-        {/* Button */}
         <button type="submit" className="signup-btn">
           Create Account
         </button>
 
-        {/* Login */}
         <p className="small">
           Already have an account?{" "}
           <span className="link" onClick={() => navigate("/login")}>

@@ -1,0 +1,212 @@
+/* ===== Reset ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== Background ===== */
+.auth-bg {
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("../assets/background2.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ===== Glass Card ===== */
+.glass-card {
+    width: 400px;
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    background: rgba(250, 249, 248, 0.993);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    color: rgb(5, 1, 1);
+    text-align: center;
+}
+
+/* ===== Shield Icon ===== */
+.shield-icon {
+    font-size: 40px;
+    color: rgb(245, 222, 16);
+    margin-bottom: 8px;
+}
+
+/* ===== Text ===== */
+.heading {
+    font-size: large;
+    margin: 0 0 6px 0;
+    font-weight: bold;
+}
+
+.subheading {
+    font-size: small;
+    color: rgb(90, 81, 90);
+    white-space: initial;
+    margin-bottom: 6px;
+}
+
+.text {
+    font-size: small;
+    color: rgb(0, 0, 0);
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.email {
+    font-size: small;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.form-label {
+    font-size: small;
+    color: rgb(90, 81, 90);
+    white-space: initial;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* ===== OTP Inputs ===== */
+.form-otp {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.form-otp-control {
+    height: 30px;
+    width: 30px;
+    margin: 5px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-otp-control:focus {
+    border-color: rgb(0, 0, 0);
+}
+
+.form-otp-control:disabled {
+    background: #f0f0f0;
+    cursor: not-allowed;
+    border-color: #ddd;
+}
+
+/* ===== Button Group ===== */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* ===== Verify Button ===== */
+.welcome-btn {
+    width: 200px;
+    padding: 12px;
+    border: none;
+    margin-top: 5px;
+    border-radius: 10px;
+    background: rgb(245, 222, 16);
+    color: #040105;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.welcome-btn:hover {
+    opacity: 0.9;
+}
+
+.welcome-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ===== Resend Wrapper ===== */
+.resend-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* ===== Timer Text ===== */
+.timer-text {
+    font-size: small;
+    color: rgb(90, 81, 90);
+}
+
+/* ===== Resend Link Button ===== */
+.link-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    width: fit-content;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: blue;
+    font-size: small;
+    line-height: 1;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px;
+    text-decoration-color: blue;
+}
+
+.link-btn:hover {
+    opacity: 0.7;
+}
+
+.link-btn:disabled {
+    color: gray;
+    text-decoration-color: gray;
+    cursor: not-allowed;
+}
+
+/* ===== Attempts Warning ===== */
+.attempts-text {
+    font-size: small;
+    color: orange;
+    margin-top: 6px;
+    font-weight: bold;
+}
+
+/* ===== Blocked Message ===== */
+.blocked-text {
+    font-size: small;
+    color: red;
+    margin-top: 6px;
+    font-weight: bold;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+    .glass-card0 {
+        width: 90%;
+        max-width: 400px;
+    }
+
+    .auth-bg {
+        background-position: top;
+    }
+
+    .features {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+}

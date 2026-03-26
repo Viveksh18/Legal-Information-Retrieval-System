@@ -256,5 +256,5 @@ body {
 /* ===== Mobile ===== */
 @media (max-width: 768px) {
     .sidebar { width: 240px; }
-    .avatar-menu { left: 0px; right: 0px; }
+    .avatar-menu { left: 0px;}
 }

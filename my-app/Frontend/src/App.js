@@ -8,6 +8,9 @@ import Navbar from "./Components/Navbar";
 import Welcome from "./Components/Welcome";
 import About from "./Components/About";
 import ProtectedRoute from "./Components/ProtectedRoute";
+import OtpPage from "./Components/OTPAuth";
+import ResetPass from "./Components/ResetPass";
+import SetPass from "./Components/SetPass";
 
 function App() {
   const [alert, setAlert] = useState(null);
@@ -38,7 +41,10 @@ function App() {
 
           {/* Public routes */}
           <Route path="/login" element={isLoggedIn ? <Navigate to="/welcome" /> : <Login showAlert={showAlert} handleLogin={handleLogin} />} />
-          <Route path="/signup" element={isLoggedIn ? <Navigate to="/welcome" /> : <Signup showAlert={showAlert} />} />
+          <Route path="/signup" element={isLoggedIn ? <Navigate to="/otpauthentication" /> : <Signup showAlert={showAlert} />} />
+          <Route path="/otpauthentication" element={isLoggedIn ? <Navigate to="/welcome" /> : <OtpPage showAlert={showAlert} />}/>
+          <Route path="/resetpassword" element={<ResetPass showAlert={showAlert} />} /> 
+          <Route path="/setpassword" element={<SetPass showAlert={showAlert} />} />     
 
           {/* Protected routes */}
           <Route path="/welcome" element={<ProtectedRoute isLoggedIn={isLoggedIn}><Welcome /></ProtectedRoute>} />

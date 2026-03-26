@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import "../styles/About.css";
 import { useNavigate } from "react-router-dom";
 import { FaBalanceScale, FaBrain, FaSearch, FaShieldAlt, FaBackward } from "react-icons/fa";
@@ -31,10 +31,6 @@ const About = () => {
     if (el && !sectionsRef.current.includes(el)) {
       sectionsRef.current.push(el);
     }
-  };
-
-  const handleLogin = () =>{
-    navigate("/home");
   };
 
   return (
@@ -149,7 +145,7 @@ const About = () => {
 
         {/*button for back home page */}
         <div style={{ textAlign: "center", marginTop: "30px" }}>
-          <button className="about-btn" style={{ width: "fit-content", padding: "10px 30px" }} onClick={handleLogin}>
+          <button className="about-btn" style={{ width: "fit-content", padding: "10px 30px" }} onClick={() =>navigate("/home")}>
            <FaBackward/> Back to chat
           </button>
         </div>

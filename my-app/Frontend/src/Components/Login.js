@@ -91,7 +91,7 @@ const Login = (props) => {
             <span>Remember me</span>
           </label>
 
-          <span className="forgot">Forgot Password?</span>
+          <span className="forgot"onClick={() => navigate("/resetpassword")}>Forgot Password?</span>
         </div>
 
         {/* Button */}

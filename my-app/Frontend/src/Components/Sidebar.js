@@ -14,11 +14,8 @@ const Sidebar = (props) => {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("username");
+    localStorage.removeItem("useremail");
     navigate("/login");
-  };
-
-  const handleAbout = () =>{
-    navigate("/about");
   };
 
   return (
@@ -130,7 +127,7 @@ const Sidebar = (props) => {
                 <button className="avatar-menu-btn">
                   <FiHelpCircle /> <span>Help & FAQ</span>
                 </button>
-                <button className="avatar-menu-btn" onClick={handleAbout}>
+                <button className="avatar-menu-btn" onClick={()=>navigate("/about")}>
                   <FiInfo /> <span>About us</span>
                 </button>
 

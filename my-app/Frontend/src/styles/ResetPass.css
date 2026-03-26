@@ -1,0 +1,104 @@
+/* ===== Reset ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== Background ===== */
+.auth-bg {
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("../assets/background2.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ===== Glass Card ===== */
+.glass-card4 {
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.993);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    color: rgb(5, 1, 1);
+    text-align: center;
+    width: 400px;
+}
+
+/* ===== Form Label ===== */
+.form-label {
+    display: block;        
+    font-size: 18px;
+    margin: 5px 0px 5px 20px;
+    color: #070505;
+    font-weight: 500;
+    padding-left: 5px;
+    text-align: left;      
+}
+
+/* ===== Input Wrapper & Icon ===== */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 300px;
+}
+
+
+
+.input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.form-control {
+    width: 100%;
+    padding-left: 36px;    
+    box-sizing: border-box;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    .glass-card4 {
+        width: 380px;
+        padding: 30px;
+    }
+    .form-control {          
+        height: 45px;
+        padding: 0 10px 0 36px;
+        font-size: 14px;
+    }
+}
+
+.send-otp-btn{
+    width: 89%;
+    background: rgb(245, 222, 16);
+    border: none;
+    border-radius: 5px;
+    padding: 5px ;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.link {
+    cursor: pointer;
+    text-decoration: underline;
+    color: rgb(212, 192, 4);
+}
+
+.small {
+    font-size: 15px;
+    margin-top: 15px;
+    text-align: center;
+    padding-bottom: 0px;
+}

@@ -1,5 +1,8 @@
-const connectMongo = require('./db');
-const express = require('express');
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
+
+const connectMongo = require("./db");
+const express = require("express");
 const cors = require("cors");
 
 connectMongo();
@@ -7,13 +10,17 @@ connectMongo();
 const app = express();
 const port = 5000;
 
-app.use(cors()); 
+app.use(cors());
 app.use(express.json());
 
-// Available routes
-app.use('/api/auth',require('./routes/auth'))
+// Routes
+app.use("/api/auth", require("./routes/auth"));
 
+// Default route
+app.get("/", (req, res) => {
+  res.send("API Running...");
+});
 
 app.listen(port, () => {
-  console.log(`Server running on port http://localhost:${port}`);
+  console.log(`Server running on http://localhost:${port}`);
 });
